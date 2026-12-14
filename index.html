@@ -491,6 +491,26 @@ dialog[open]::backdrop{animation:fadeIn .25s ease}
 .tswitch *,.tswitch *::before,.tswitch *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,fill .55s ease,stroke .55s ease,box-shadow .55s ease!important}
 .tswitch body{transition:background-color .55s ease,color .55s ease}
 .no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+
+/* ---------- перенос записи (ver. 3.3) ---------- */
+#mvmenu{position:fixed;z-index:80;width:260px;background:var(--card);color:var(--ink);border-radius:calc(20px*var(--rm));box-shadow:0 18px 44px rgba(0,0,0,.22),0 0 0 1px var(--line);padding:8px;animation:mvIn .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes mvIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.mvh{font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 10px 4px}
+#mvmenu [data-mv]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:14px;font-weight:700;font-size:14px;min-height:44px}
+#mvmenu [data-mv]:hover,#mvmenu [data-mv]:focus-visible{background:var(--cell)}
+#mvmenu [data-mv] svg,.mvd span svg{color:var(--accent)}
+#mvmenu small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:1px}
+.mvd{display:flex;flex-direction:column;gap:8px;padding:10px 10px 6px;border-top:1px solid var(--line);margin-top:4px}
+.mvd span{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.mvd input[type=date]{padding:9px 12px;border-radius:12px}
+.wmv{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;color:var(--muted);flex:none;opacity:0;transition:opacity .15s,background .15s,color .15s}
+.wt:hover .wmv,.wt:focus-within .wmv,.wmv:focus-visible{opacity:1}
+.wmv:hover{background:var(--card);color:var(--accent)}
+.rmv{width:30px;height:30px;border-radius:999px;display:grid;place-items:center;color:var(--muted);font-size:15px;opacity:0;transition:opacity .15s,background .15s,color .15s}
+.row:hover .rmv,.row:focus-within .rmv,.rmv:focus-visible{opacity:1}
+.rmv:hover{background:var(--cell);color:var(--accent)}
+@media (hover:none){.wmv{opacity:.55}.rmv{opacity:.6}}
+@media (max-width:680px){#mvmenu{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- неделя (ver. 2.1) ---------- */
@@ -652,11 +672,11 @@ input,select,textarea{font-size:16px}
 .row{gap:10px;padding:var(--rpy) 10px var(--rpy) 18px}
 .check{width:34px;height:34px}
 .ttl{font-size:16px}
-.rside .grip,.rside .rfail,.rside .rdel{display:none}
+.rside .grip,.rside .rfail,.rside .rdel,.rside .rmv{display:none}
 .rmore{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:var(--muted)}
 .row.more .rmore{background:var(--cell);color:var(--ink)}
 .row.more .rside{flex:1 0 100%;justify-content:flex-end;order:5;gap:8px;padding-top:2px}
-.row.more .rside .grip,.row.more .rside .rfail,.row.more .rside .rdel{display:grid;opacity:1;width:40px;height:40px;background:var(--cell)}
+.row.more .rside .grip,.row.more .rside .rfail,.row.more .rside .rdel,.row.more .rside .rmv{display:grid;opacity:1;width:40px;height:40px;background:var(--cell)}
 .no-failbtn .row.more .rside .rfail{display:none}
 .row.more .rside .rmore{order:9}
 .rdel,.rfail,.grip{opacity:1}
@@ -708,7 +728,9 @@ dialog[open]{animation:sheet .26s cubic-bezier(.2,.8,.2,1)}
 .wt{padding:9px 6px 9px 12px}
 .wt .ck{width:26px;height:26px}
 .wtx{font-size:14px}
-.wx{width:32px;height:32px;opacity:.6}
+.wx,.wmv{width:32px;height:32px;opacity:.6}
+#mvmenu{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+#mvmenu [data-mv]{min-height:50px}
 input.qadd{font-size:16px;padding:9px 8px}
 .wcard{box-shadow:none}
 .dcol{box-shadow:none}
@@ -734,7 +756,7 @@ input.qadd{font-size:16px;padding:9px 8px}
   <header class="top">
     <div class="brand">
       <div class="logo-mark" id="logo-mark"></div>
-      <div><div class="bline"><h1 class="bt">Рабочий Планер</h1><span class="ver">ver. 3.2</span></div><p class="hdate" id="hdr-date">&nbsp;</p></div>
+      <div><div class="bline"><h1 class="bt">Рабочий Планер</h1><span class="ver">ver. 3.3</span></div><p class="hdate" id="hdr-date">&nbsp;</p></div>
     </div>
     <div class="tabs vtabs" role="group" aria-label="Раздел">
       <button type="button" data-act="view" data-v="week" class="on" aria-pressed="true">Неделя</button>
@@ -956,7 +978,7 @@ var COLOR_VARS={accent:'--accent',soft:'--soft',bg:'--bg',card:'--card',panel:'-
   p3bg:'--p3-bg',p3fg:'--p3-fg',p3bar:'--p3-bar',p2bg:'--p2-bg',p2fg:'--p2-fg',p2bar:'--p2-bar',p1bg:'--p1-bg',p1fg:'--p1-fg',p1bar:'--p1-bar'};
 var OLD_BANDS=[{min:90,color:'#CFE8D5'},{min:60,color:'#E6EFC8'},{min:30,color:'#FCE5CC'},{min:0,color:'#F4D2D8'}];
 var DEFAULT_BANDS=[{min:90,color:'#D9CDA6'},{min:60,color:'#EBDDC0'},{min:30,color:'#F1D8C6'},{min:0,color:'#E6BDB6'}];
-var VERSION='3.2';
+var VERSION='3.3';
 var DEFAULTS={
   ver:3,palette:'daily',palPool:[],anim:true,theme:'auto',brand:'Рабочий Планер',font:'comfortaa',scale:100,radius:100,density:'normal',cellH:116,
   layout:{split:'7-5',maxw:1440},
@@ -1318,6 +1340,7 @@ function rowHtml(it,ds,showDate,drag){
     '</div>'+
     '<div class="rside"><button type="button" class="rmore" data-act="rmore" aria-label="Действия">'+icon('more',18)+'</button>'+
     (drag?'<button type="button" class="grip" aria-label="Переместить: '+esc(it.title)+' (стрелки вверх и вниз)" title="Перетащить">'+icon('grip',18)+'</button>':'')+
+    ((done||failed)?'':'<button type="button" class="rmv" data-act="move" data-id="'+it.id+'" data-date="'+ds+'" aria-haspopup="menu" aria-label="Перенести: '+esc(it.title)+'" title="Перенести">'+icon('arrow',15)+'</button>')+
     (failed?'':'<button type="button" class="rfail" data-act="fail" data-id="'+it.id+'" data-date="'+ds+'" aria-label="Не выполнено, не переносить: '+esc(it.title)+'" title="Не выполнено — не переносить">'+icon('cancel',15)+'</button>')+
     '<button type="button" class="rdel" data-act="del" data-id="'+it.id+'" data-date="'+ds+'" aria-label="Удалить: '+esc(it.title)+'" title="Удалить">'+icon('trash',15)+'</button></div>'+
     ask+'</div>';
@@ -1658,6 +1681,8 @@ function updateThemeIcon(){$('#btn-theme').innerHTML=icon(currentTheme()==='dark
 /* ======= события ======= */
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');
+  var mvm=document.getElementById('mvmenu');
+  if(mvm&&!mvm.contains(e.target)&&!(el&&el.getAttribute('data-act')==='move'))closeMove();
   if(!el)return;
   var a=el.getAttribute('data-act'), ds=el.getAttribute('data-date');
   switch(a){
@@ -1730,6 +1755,7 @@ document.addEventListener('click',function(e){
       smoothSwitch(function(){saveSettings();applySettings();renderAll();if(state.view==='set')renderSettings();});break;
     }
     case 'view':setView(el.getAttribute('data-v'));break;
+    case 'move':openMove(el);break;
     case 'wprev':state.wk=fmt(addDays(parse(state.wk),-7));state.wkScroll=true;state.wkAnim=true;renderWeek();break;
     case 'wnext':state.wk=fmt(addDays(parse(state.wk),7));state.wkScroll=true;state.wkAnim=true;renderWeek();break;
     case 'wtoday':state.wk=weekDays(todayStr())[0];state.wkScroll=true;state.wkAnim=true;renderWeek();break;
@@ -2236,11 +2262,11 @@ try{
 }catch(e){}
 
 /* ======= справочник типовых заданий: вкладка ======= */
-var toastTimer=null,toastIds=[];
-function toast(msg,ids){
-  var el=$('#toast');toastIds=ids||[];
+var toastTimer=null,toastIds=[],toastUndo=null;
+function toast(msg,ids,undo){
+  var el=$('#toast');toastIds=ids||[];toastUndo=undo||null;
   $('#toast-t').textContent=msg;
-  $('#toast-undo').classList.toggle('hide',!toastIds.length);
+  $('#toast-undo').classList.toggle('hide',!toastIds.length&&!toastUndo);
   if(el.showPopover){try{el.hidePopover();}catch(e){}try{el.showPopover();}catch(e){}}else el.classList.add('fb');
   clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,8000);
 }
@@ -2325,6 +2351,7 @@ function tplClick(a,el){
     case 'ttask-add':if(tp&&tp.tasks.length<20){tp.tasks.push(normTpl({tasks:[{title:'Новая задача'}]}).tasks[0]);persistTpl();renderTpl();}return true;
     case 'ttask-del':if(tp){tp.tasks.splice(Number(el.getAttribute('data-i')),1);persistTpl();renderTpl();}return true;
     case 'toast-undo':{
+      if(toastUndo){var uf=toastUndo;toastUndo=null;hideToast();uf();return true;}
       var ids=toastIds;items=items.filter(function(x){return ids.indexOf(x.id)<0;});persist();hideToast();renderAll();return true;
     }
   }
@@ -2725,6 +2752,7 @@ function wkRow(it,ds){
   return '<div class="wt p'+it.prio+(done?' done':'')+(failed?' failed':'')+(state.pop===it.id+'|'+ds?' pop':'')+(state.newId===it.id?' new':'')+'" title="Приоритет: '+PRIO[it.prio].toLowerCase()+'">'+
     '<button type="button" class="ck" data-act="toggle"'+dat+' aria-pressed="'+done+'" aria-label="'+((done||failed)?'Вернуть в невыполненные':'Отметить выполненным')+': '+esc(it.title)+'">'+icon(failed?'x':'check',12)+'</button>'+
     '<div class="wtx" role="button" tabindex="0" data-act="edit"'+dat+'>'+meta+'<span class="wtt">'+esc(it.title)+'</span></div>'+
+    ((done||failed)?'':'<button type="button" class="wmv" data-act="move"'+dat+' aria-haspopup="menu" aria-label="Перенести: '+esc(it.title)+'" title="Перенести">'+icon('arrow',13)+'</button>')+
     (failed?'':'<button type="button" class="wx" data-act="fail"'+dat+' aria-label="Не выполнено, не переносить: '+esc(it.title)+'" title="Не выполнено — не переносить">'+icon('cancel',13)+'</button>')+'</div>';
 }
 function dayCol(dd,ds,ts,ix){
@@ -2857,6 +2885,71 @@ function navCal(n){if(state.cm)shiftMonth(n);else{state.calAnim=true;selectDay(f
   },{passive:true});
   try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');}catch(e){}
 })();
+
+/* ======= ver. 3.3: быстрый перенос записи ======= */
+function moveItem(id,ds,to){
+  var it=items.filter(function(x){return x.id===id;})[0];
+  if(!it||!dstr(to)||to===ds)return;
+  var snap=JSON.stringify(items),snapO=JSON.stringify(dayOrder);
+  if(!isOneOff(it)){ /* повтор: переносим только это вхождение */
+    it.exDates=it.exDates||[];if(it.exDates.indexOf(ds)<0)it.exDates.push(ds);
+    var c=JSON.parse(JSON.stringify(it));
+    c.id=uid()+'m';c.rec={type:'none',interval:1,weekdays:[],dates:[],until:''};c.date=to;c.dueDate='';
+    c.doneDates=[];c.failedDates=[];c.exDates=[];c.missedDates=[];c.completed=false;c.failed=false;c.demo=false;
+    delete c.origDate;delete c.upd;c.carry=c.type==='task'?it.carry!==false:false;
+    items.push(c);
+  }else if(it.type==='order'&&it.dueDate&&ds===it.dueDate&&ds!==it.date){ /* перенос срока заказа */
+    it.dueDate=to;if(to<it.date)it.date=to;
+  }else{
+    if(it.type==='order'&&it.dueDate&&it.dueDate<to)it.dueDate=to;
+    it.date=to;it.doneDates=[];it.failedDates=[];it.failed=false;delete it.origDate;
+  }
+  if(it.demo)it.demo=false;
+  persist();
+  state.wkScroll=false;
+  renderAll();
+  toast('Перенесено на '+shortDate(to)+(to===todayStr()?' (сегодня)':''),null,function(){
+    items=JSON.parse(snap);dayOrder=JSON.parse(snapO);persist();persistOrder();renderAll();
+  });
+}
+function closeMove(){var m=document.getElementById('mvmenu');if(m){m.remove();if(closeMove.btn&&document.contains(closeMove.btn))closeMove.btn.focus({preventScroll:true});}closeMove.btn=null;}
+function openMove(btn){
+  var was=document.getElementById('mvmenu'),same=was&&was.getAttribute('data-for')===btn.getAttribute('data-id')+'|'+btn.getAttribute('data-date');
+  closeMove();if(same)return;
+  var id=btn.getAttribute('data-id'),ds=btn.getAttribute('data-date'),ts=todayStr(),tm=fmt(addDays(parse(ts),1));
+  var t1=ds<tm?tm:fmt(addDays(parse(ds),1)),base=ds>ts?ds:ts,t2=nextWorkday(fmt(addDays(parse(base),1)));
+  var lbl=function(d){var x=parse(d);return WDF[wdOf(x)]+', '+x.getDate()+' '+MGEN[x.getMonth()];};
+  var m=document.createElement('div');m.id='mvmenu';m.setAttribute('role','menu');m.setAttribute('aria-label','Перенести');
+  m.setAttribute('data-for',id+'|'+ds);
+  m.innerHTML='<div class="mvh">Перенести на</div>'+
+    '<button type="button" role="menuitem" data-mv="'+t1+'">'+icon('arrow',16)+'<span>'+(t1===tm?'Завтра':'Следующий день')+'<small>'+lbl(t1)+'</small></span></button>'+
+    (t2!==t1?'<button type="button" role="menuitem" data-mv="'+t2+'">'+icon('cal',16)+'<span>Ближайший рабочий день<small>'+lbl(t2)+'</small></span></button>':'')+
+    (ds<ts?'<button type="button" role="menuitem" data-mv="'+ts+'">'+icon('clock',16)+'<span>Сегодня<small>'+lbl(ts)+'</small></span></button>':'')+
+    '<div class="mvd"><span>'+icon('flag',16)+'Выбрать день</span><input type="date" data-mvdate value="'+t1+'" aria-label="Дата переноса"><button type="button" class="btn btn-primary btn-sm" data-mvgo>Перенести</button></div>';
+  (btn.closest('dialog')||document.body).appendChild(m);
+  closeMove.btn=btn;
+  var z=(S.scale||100)/100,r=btn.getBoundingClientRect(),W=m.offsetWidth*z,H=m.offsetHeight*z;
+  var left=Math.min(Math.max(8,r.right-W),window.innerWidth-W-8),top=r.bottom+6;
+  if(top+H>window.innerHeight-8)top=Math.max(8,r.top-H-6);
+  m.style.left=(left/z)+'px';m.style.top=(top/z)+'px';
+  m.addEventListener('click',function(e){
+    var b=e.target.closest('[data-mv]');
+    if(b){closeMove();moveItem(id,ds,b.getAttribute('data-mv'));return;}
+    if(e.target.closest('[data-mvgo]')){var v=m.querySelector('[data-mvdate]').value;if(dstr(v)){closeMove();moveItem(id,ds,v);}}
+  });
+  var f=m.querySelector('[data-mv]');if(f)f.focus({preventScroll:true});
+}
+document.addEventListener('keydown',function(e){
+  var m=document.getElementById('mvmenu');if(!m)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMove();return;}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&m.contains(document.activeElement)){
+    var bs=[].slice.call(m.querySelectorAll('button,input')),i=bs.indexOf(document.activeElement);
+    e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus();
+  }
+},true);
+window.addEventListener('resize',function(){closeMove();});
+document.addEventListener('scroll',function(e){var m=document.getElementById('mvmenu');if(m&&!m.contains(e.target))closeMove();},true);
+
 /* ======= старт ======= */
 buildStatic();
 pushStatus();
